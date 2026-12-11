@@ -512,7 +512,7 @@ void p32x_sync_other_sh2(SH2 *sh2, unsigned int m68k_target)
   }
 
   m68k_cycles = m68k_target - osh2->m68krcycles_done;
-  if (m68k_cycles < 46) // Brutal
+  if (m68k_cycles < 10) // Brutal
     return;
 
   if (osh2->state & SH2_IDLE_STATES) {
@@ -662,7 +662,7 @@ void sync_sh2s_lockstep(unsigned int m68k_target)
 
 void PicoFrame32x(void)
 {
-  int offs = (240-rendlines)>>1;
+  int offs;
 
   // drop poll detection state at the frame boundary, so that a state saved
   // here reloads and runs exactly like an uninterrupted run (netplay)
@@ -675,6 +675,7 @@ void PicoFrame32x(void)
   Pico32x.sync_line = 0;
   if (Pico32xDrawMode != PDM32X_BOTH)
     Pico.est.rendstatus |= PDRAW_SYNC_NEEDED;
+  offs = (240-rendlines)>>1; // might have changed in PicoFrameStart
   DrawLineDest32x = DrawLineDestBase32x + offs * DrawLineDestIncrement32x;
   PicoFrameHints();
 
